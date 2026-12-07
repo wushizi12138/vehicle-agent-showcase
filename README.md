@@ -131,9 +131,26 @@ HttpClient.newBuilder()
 | 业务逻辑全在 Java | 部分放 Python | 避免两套权限和事务逻辑 |
 | 回答限 100 字 | 详细解答 | 这是小程序，用户问"还有几台"要的就是"2 台" |
 
+## 跑一下
+
+`demo/` 里是一个能独立跑的最小版本，不连数据库、不启 Java、不调模型，用几行假库存数据把守卫和报货流程走一遍：
+
+```bash
+cd demo
+pip install -r requirements.txt
+
+python flow.py      # 看完整过程：问建议 → 出确认卡 → 人点确认 → 才写库
+pytest tests/ -q    # 7 个测试
+```
+
+输出里最关键的一行是确认卡出来时的 `写库次数=0`——模型给出提议、出完卡，数据库一个字都没动。人点确认 resume 之后才变成 1。
+
+详细看 [demo/README.md](demo/README.md)。
+
 ## 代码
 
 ```
+demo/                     能独立运行的最小版本 + 测试
 python-agent/
 ├── schemas.py            结构化输出约束
 ├── agent.py              单 Agent 编排 + 回答后处理
