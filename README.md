@@ -4,7 +4,15 @@
 
 后来加了个 AI 助手，这是花时间最多的部分。它能查库存、看销量、给报货建议，但**不能直接执行写操作**。你说"报五台"，它只会给出提议和一张确认卡，你点确认之后 Java 才真正写库。
 
-技术栈：Java 21 / Spring Boot 4 / MyBatis-Plus / MySQL，Python 侧 LangChain + LangGraph + FastAPI，checkpoint 用 PostgreSQL，前端是微信小程序。
+技术栈：Java 21 / Spring Boot 4 / MyBatis-Plus / MySQL，Python 侧 LangChain + LangGraph + FastAPI，checkpoint 用 PostgreSQL，前端是微信小程序，另有 Vue3 + Element Plus 的 PC 后台。
+
+![总览看板](docs/screenshots/01-dashboard.png)
+
+助手回答的数据全部来自工具，模型自己不编数字：
+
+![数据问答](docs/screenshots/02-assistant.png)
+
+截图用的是脱敏后的演示数据。
 
 ## 整体怎么分的
 
