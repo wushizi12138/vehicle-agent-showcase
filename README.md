@@ -6,13 +6,17 @@
 
 技术栈：Java 21 / Spring Boot 4 / MyBatis-Plus / MySQL，Python 侧 LangChain + LangGraph + FastAPI，checkpoint 用 PostgreSQL，前端是微信小程序，另有 Vue3 + Element Plus 的 PC 后台。
 
-![总览看板](docs/screenshots/01-dashboard.png)
+![总店工作台](docs/screenshots/01-workbench.jpg)
 
-助手回答的数据全部来自工具，模型自己不编数字：
+助手把可选配置列成一行一个的候选卡，点一行就生成草稿：
 
-![数据问答](docs/screenshots/02-assistant.png)
+![报货候选卡](docs/screenshots/02-replenish-card.jpg)
 
-截图用的是脱敏后的演示数据。
+高风险动作出确认卡，人点了才写库：
+
+![调拨确认卡](docs/screenshots/04-transfer-card.jpg)
+
+更多界面（库存问答、调拨对话、报货建议）在 `docs/screenshots/`。
 
 ## 整体怎么分的
 
